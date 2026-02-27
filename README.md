@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LMS (Learning Management System)
 
-## Getting Started
+Next.js와 Supabase를 활용한 학습 관리 시스템입니다.
 
-First, run the development server:
+## 주요 기능
+
+- **인증**: 회원가입, 로그인
+- **대시보드**: 학습 현황 한눈에 보기
+- **강의 관리**: 강의 목록 및 수강
+- **과제**: 과제 제출 및 관리
+- **출결**: 출석 체크 및 현황 확인
+- **공지사항**: 공지 확인 및 관리
+- **Q&A**: 질문/답변 게시판
+- **FAQ**: 자주 묻는 질문
+- **관리자 기능**: 강의/과제/공지 관리
+
+## 기술 스택
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Backend**: Supabase (PostgreSQL, Auth, Storage)
+- **Styling**: Tailwind CSS
+
+## 실행 방법
 
 ```bash
+# 의존성 설치
+npm install
+
+# 환경 변수 설정
+# .env.local 파일에 Supabase 키 설정 필요
+# NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+# NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+
+# 개발 서버 실행
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 에서 확인할 수 있습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 프로젝트 구조
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── (auth)/           # 인증 관련 페이지
+│   │   ├── login/
+│   │   └── signup/
+│   ├── (dashboard)/      # 대시보드 페이지
+│   │   ├── admin/        # 관리자 기능
+│   │   ├── announcements/
+│   │   ├── assignments/
+│   │   ├── attendance/
+│   │   ├── lectures/
+│   │   ├── qna/
+│   │   └── faq/
+│   └── auth/             # Supabase 콜백
+├── components/           # 공통 컴포넌트
+├── lib/                  # Supabase 클라이언트
+├── middleware.ts         # 인증 미들웨어
+└── types/                # TypeScript 타입
+```
